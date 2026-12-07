@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Yard Barbers · Kilimani, Nairobi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0a0d18;--panel:#11162a;--fg:#f4f1ec;--mut:#98a0b8;--line:rgba(255,255,255,.1);--red:#c8102e;--ph1:#1d2750;--ph2:#0e1226;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f3ef;--panel:#fff;--fg:#0a0d18;--mut:#5b6178;--line:rgba(10,13,24,.12);--ph1:#cfd5ea;--ph2:#e9ebf5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5f3ef;--panel:#fff;--fg:#0a0d18;--mut:#5b6178;--line:rgba(10,13,24,.12);--ph1:#cfd5ea;--ph2:#e9ebf5;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.75 Montserrat,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(22px,5vw,64px)}
+.lab{font-size:.75rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:block}
+h2{font-size:clamp(1.9rem,4vw,3.1rem);margin-bottom:22px}
+.mut{color:var(--mut)}
+section{padding:clamp(80px,11vw,150px) 0}
+.btn{display:inline-block;border:1.5px solid var(--red);background:var(--red);color:#fff;font:700 .78rem Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:16px 30px;cursor:pointer;position:relative;overflow:hidden;transition:.3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}
+.btn:hover::after{transform:translateX(130%)}
+.btn.out{background:transparent;border-color:var(--fg);color:var(--fg)}
+.btn.out:hover{background:var(--fg);color:var(--bg)}
+/* top strip + nav */
+.strip{background:var(--red);color:#fff;font-size:.78rem;font-weight:600;padding:9px 0}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.strip a.b{background:#fff;color:var(--red);padding:5px 14px;font-weight:700;letter-spacing:.1em}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font:700 1.35rem "Playfair Display",serif;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border:2px solid var(--red);display:grid;place-items:center;font-style:normal;color:var(--red);font-size:1rem}
+nav{display:flex;gap:28px;align-items:center}
+nav a:not(.btn){font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:6px 0}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .3s}
+nav a:not(.btn):hover::after{width:100%}
+nav .btn{padding:12px 22px}
+.burger{display:none;background:none;border:1.5px solid var(--line);color:var(--fg);padding:9px 14px;cursor:pointer;font:600 .75rem Montserrat;letter-spacing:.14em}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 120px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;z-index:-1}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:var(--sl);animation:kb 14s ease-out infinite alternate}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,24,.92) 15%,rgba(10,13,24,.35))}
+@keyframes kb{to{transform:scale(1.12)}}
+.hero .wrap{width:100%;padding-top:70px;padding-bottom:70px;color:#f4f1ec}
+.hero h1{font-size:clamp(2.4rem,6.4vw,5.2rem);max-width:15ch;margin-bottom:24px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(34px);animation:up .9s forwards}
+.hero p.s{max-width:42ch;margin-bottom:36px;color:#cfd3e2}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn.out{border-color:#f4f1ec;color:#f4f1ec}
+@keyframes up{to{opacity:1;transform:none}}
+.badge{position:absolute;right:clamp(22px,5vw,64px);bottom:60px;text-align:right;color:#f4f1ec}
+.badge b{display:block;font:700 1.5rem/1.1 "Playfair Display",serif;letter-spacing:.04em;margin-bottom:18px}
+.pg{display:flex;gap:10px;justify-content:flex-end}
+.pg button{width:42px;height:42px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#f4f1ec;cursor:pointer;font:700 .8rem Montserrat;transition:.3s}
+.pg button.on{background:var(--red);border-color:var(--red)}
+/* placeholders */
+.ph{background:linear-gradient(135deg,var(--ph1),var(--ph2));position:relative;overflow:hidden}
+.ph::after{content:attr(data-l);position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);opacity:.7}
+.ph::before{content:"";position:absolute;width:140%;height:140%;left:-20%;top:-20%;background:radial-gradient(circle at 30% 30%,rgba(200,16,46,.28),transparent 45%);transition:transform .8s}
+.ph:hover::before{transform:translate(12%,10%)}
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.imgs{position:relative;height:clamp(380px,50vw,560px)}
+.imgs .ph{position:absolute;border:1px solid var(--line)}
+.imgs .a{left:0;top:0;width:68%;height:78%}
+.imgs .b{right:0;bottom:0;width:56%;height:56%;border:8px solid var(--bg)}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chip{border:1px solid var(--line);padding:10px 18px;font-size:.78rem;font-weight:600;letter-spacing:.08em}
+.mut+.mut{margin-top:16px}
+/* services */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.sc{background:var(--panel);border:1px solid var(--line);transition:transform .4s,border-color .3s}
+.sc:hover{transform:translateY(-8px);border-color:var(--red)}
+.sc .ph{height:210px}
+.sc div.t{padding:24px}
+.sc h3{font-size:1.25rem;margin-bottom:8px}
+.sc p{font-size:.9rem;color:var(--mut);margin-bottom:18px}
+.sc button{background:none;border:0;color:var(--red);font:700 .74rem Montserrat;letter-spacing:.18em;cursor:pointer;padding:0;border-bottom:2px solid var(--red)}
+/* mission */
+.mis{background:var(--panel)}
+.hrs{margin:30px 0;border-top:1px solid var(--line)}
+.hrs div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.hrs b{font-weight:600}
+.mis .ph{height:clamp(380px,48vw,560px)}
+/* artists + gallery */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.tg .ph{height:340px}
+.tg p{margin-top:12px;font-weight:600}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:12px;margin:44px 0 40px}
+.gg .ph:nth-child(1),.gg .ph:nth-child(6){grid-row:span 2}
+.gg .ph:nth-child(4){grid-column:span 2}
+.gg .ph{transition:transform .5s}
+.gg .ph:hover{transform:scale(1.03);z-index:2}
+.cen{text-align:center}
+/* reviews */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.rv{border:1px solid var(--line);padding:36px;background:var(--panel)}
+.rv q{font:600 1.3rem/1.5 "Playfair Display",serif;display:block;quotes:"“" "”"}
+.rv b{display:block;margin-top:20px;letter-spacing:.14em;font-size:.78rem}
+.rv small{color:var(--mut)}
+/* news + blog + shop */
+.nl{background:linear-gradient(120deg,var(--red),#7a0a1d);color:#fff;text-align:center}
+.nl .lab{color:#fff;opacity:.8}.nl p{max-width:52ch;margin:0 auto 30px;opacity:.9}
+.nl .btn{background:#fff;color:var(--red);border-color:#fff}.nl .btn.out{background:transparent;color:#fff}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.bc{border:1px solid var(--line);background:var(--panel);transition:transform .4s}
+.bc:hover{transform:translateY(-6px)}
+.bc .ph{height:190px}.bc div.t{padding:24px}
+.bc small{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:.7rem}
+.bc h3{font-size:1.15rem;margin:8px 0}
+.bc p{color:var(--mut);font-size:.88rem}
+/* footer */
+footer{background:var(--panel);border-top:1px solid var(--line);padding:80px 0 calc(34px + env(safe-area-inset-bottom,0px))}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.fg h4{font-size:.74rem;letter-spacing:.22em;color:var(--red);margin-bottom:14px}
+.fg p{color:var(--mut);font-size:.92rem}
+.fine{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mut);font-size:.8rem}
+.fine button{background:none;border:1px solid var(--line);color:var(--fg);padding:5px 12px;cursor:pointer;font:inherit}
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pls 2.4s infinite}
+.wa svg{width:30px;height:30px;fill:#fff}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}
+/* modal */
+#md{position:fixed;inset:0;z-index:90;background:rgba(5,7,14,.78);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
+#md.open{opacity:1;visibility:visible}
+#md .box{background:var(--panel);border:1px solid var(--line);width:min(480px,100%);padding:36px;transform:translateY(30px);transition:.4s}
+#md.open .box{transform:none}
+#md .row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+#md .row b{color:var(--red)}
+/* loader + reveal */
+#ld{position:fixed;inset:0;z-index:120;background:var(--bg);display:grid;place-items:center;transition:opacity .8s .2s,visibility 0s 1s}
+#ld.go{opacity:0;visibility:hidden}
+#ld i{width:70px;height:70px;border:3px solid var(--red);display:grid;place-items:center;color:var(--red);font:700 1.8rem "Playfair Display",serif;font-style:normal;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg)}}
+.rev{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.rev.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:980px){.sg{grid-template-columns:1fr 1fr}.two,.rg,.fg{grid-template-columns:1fr}.bg,.tg{grid-template-columns:1fr}.tg .ph{height:260px}.gg{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gg .ph:nth-child(4){grid-column:span 2}.burger{display:block}
+ nav{position:fixed;inset:calc(80px + env(safe-area-inset-top,0px)) 0 auto 0;background:var(--bg);flex-direction:column;padding:26px;gap:20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .4s;z-index:-1}nav.open{transform:none}.badge{display:none}.imgs{height:380px}}
+@media(max-width:560px){.sg{grid-template-columns:1fr}.strip .wrap{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.hero h1 span,.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="ld"><i>Y</i></div>
+<div class="strip"><div class="wrap"><span>Call to book an appointment <b id="ph"></b></span><a class="b" id="stb" target="_blank" rel="noopener">BOOK ON WHATSAPP</a></div></div>
+<header><div class="wrap"><a class="logo" href="#home"><i>Y</i><span id="nm"></span></a>
+<button class="burger" id="bg" aria-label="Menu">MENU</button>
+<nav id="nv"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#blog">Blog</a><a href="#mission">Mission</a><a href="#contact">Contact</a><a class="btn" id="nb" target="_blank" rel="noopener">Book</a></nav></div></header>
+
+<main id="home">
+<div class="hero" id="hero">
+  <div class="wrap">
+    <h1 id="h1"></h1>
+    <p class="s" id="sub"></p>
+    <div class="cta"><a class="btn" id="hb" target="_blank" rel="noopener">Book appointment</a><a class="btn out" href="#services">See our services</a></div>
+  </div>
+  <div class="badge"><b>BEST<br>IN<br>NAIROBI</b><div class="pg" id="pg"></div></div>
+</div>
+
+<section id="about"><div class="wrap two">
+  <div class="imgs rev"><div class="ph a" data-l="Add shop photo"></div><div class="ph b" data-l="Add barber photo"></div></div>
+  <div class="rev"><span class="lab">About us</span><h2>We’re here to change your daily look</h2>
+  <p class="mut" id="ab1"></p><p class="mut" id="ab2"></p>
+  <div class="chips"><span class="chip" id="loc"></span></div></div>
+</div></section>
+
+<section id="services" style="background:var(--panel)"><div class="wrap">
+  <span class="lab rev">Services</span><h2 class="rev">What we provide to our clients</h2>
+  <p class="mut rev" style="max-width:60ch" id="sv"></p>
+  <div class="sg" id="sg"></div>
+</div></section>
+
+<section id="mission" class="mis"><div class="wrap two">
+  <div class="rev"><span class="lab">Our mission</span><h2>We’ll do our best to meet your expectations</h2><p class="mut" id="ms"></p>
+  <span class="lab" style="margin-top:34px;margin-bottom:0">Working hours</span><div class="hrs" id="hrs"></div><a class="btn" id="mb" target="_blank" rel="noopener">Book an appointment</a></div>
+  <div class="ph rev" data-l="Add photo"></div>
+</div></section>
+
+
+
+<section id="gallery"><div class="wrap cen"><span class="lab rev">Gallery</span><h2 class="rev">A look inside</h2><div class="gg rev" id="gg" style="text-align:left"></div><a class="btn out" href="#contact">Visit the shop</a></div></section>
+
+<section><div class="wrap"><span class="lab rev">Reviews</span><h2 class="rev">Our lovely clients</h2><div class="rg" id="rg"></div></div></section>
+
+<section class="nl"><div class="wrap rev"><span class="lab">Stay in the loop</span><h2>Never miss a fresh cut</h2><p>Message us once and we’ll let you know about open slots and grooming tips. No spam.</p><div class="cta" style="justify-content:center"><a class="btn" id="nl1" target="_blank" rel="noopener">Book an appointment</a><a class="btn out" id="nl2" target="_blank" rel="noopener">Message us</a></div></div></section>
+
+<section id="blog"><div class="wrap"><span class="lab rev">Blog</span><h2 class="rev">Tips and tricks</h2><p class="mut rev">Grooming knowledge from our chair to yours.</p><div class="bg" id="bgd"></div></div></section>
+
+<section style="background:var(--panel)"><div class="wrap two"><div class="rev"><span class="lab">The shop</span><h2>Keep your perfect look</h2><p class="mut" style="margin-bottom:28px">Take the chair home: beard oils, pomades and shampoos stocked in the shop.</p><a class="btn" id="pb" target="_blank" rel="noopener">Book an appointment</a></div><div class="ph rev" style="height:340px" data-l="Add products photo"></div></div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="fg"><div><a class="logo" href="#home" style="margin-bottom:14px"><i>Y</i><span id="fn"></span></a><p id="ft"></p></div>
+  <div><h4>VISIT</h4><p id="ad"></p><p id="fh" style="margin-top:10px"></p></div>
+  <div><h4>GET IN TOUCH</h4><p id="fp"></p><p><a id="fw" target="_blank" rel="noopener" style="color:var(--fg)">WhatsApp us</a></p><p id="fe" style="margin-top:10px"></p></div></div>
+  <div class="fine"><span id="cp"></span><button id="th">Switch theme</button></div>
+</div></footer>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-3.7 5.6c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.100s1.400 3.600 1.600 3.800c.2.300 2.600 4.100 6.400 5.600 3.100 1.200 3.700 1 4.400.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5l-2.600-1.300c-.3-.1-.6-.2-.9.200l-1.100 1.400c-.2.300-.5.300-.9.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.300-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.7.100-.3 0-.5 0-.7l-1.200-2.900c-.3-.7-.6-.7-.9-.7z"/></svg></a>
+
+<div id="md" role="dialog" aria-modal="true"><div class="box"><span class="lab">Price menu</span><h3 id="mt" style="font-size:1.8rem;margin-bottom:14px"></h3><div id="mr"></div><div class="cta" style="margin-top:26px"><a class="btn" id="mw" target="_blank" rel="noopener">Book now</a><button class="btn out" id="mc">Close</button></div></div></div>
+
+<script>
+// ===== EDIT FOR EACH CLIENT =====
+const S={
+ name:"The Yard Barbers",
+ phone:"254700000001",phoneShow:"+254 700 000 001",email:"hello@yourshop.co.ke",
+ address:"Argwings Kodhek Road, Kilimani, Nairobi",
+ area:"Kilimani, Nairobi",
+ hours:[["Monday to Saturday","8AM to 10PM"],["Sunday","8AM to 8PM"]],
+ headline:"Your best look starts in our chair",
+ sub:"Fades, beard grooming, facials and more in Kilimani, Nairobi. In the shop or at your home.",
+ about1:"We started with a single chair in Kilimani and grew into a second home for the neighbourhood. Our barbers know the rhythm of Nairobi: early meetings, Sunday lunches and weekend weddings, and we cut the look to match.",
+ about2:"Whether you want a low taper for a wedding or a bold fade for the weekend, we blend craft with culture. Walk in a client, leave a regular.",
+ servicesIntro:"Every chair is built around you: quality tools, trusted products and barbers who care about the detail.",
+ mission:"Grooming is a Nairobi ritual: the moment before the meeting, the church service, the wedding, the date. We give every man that ritual, done right, every time.",
+ services:[["Haircuts & Fades","Sharp lines, fades and tapers.",[["Classic cut",500],["Skin fade",700],["Kids cut",400]]],["Beard Grooming","Shaping, trims and hot towel shaves.",[["Beard sculpt",400],["Hot towel shave",600],["Cut and beard",900]]],["Facials & Massage","Reset your face, neck and shoulders.",[["Facial",1500],["Neck massage",500],["Back massage",1200]]],["Manicure & Pedicure","Hands and feet looked after.",[["Manicure",800],["Pedicure",1200],["Premium pedicure",1800]]]],
+ team:["Barber name","Barber name","Barber name"],
+ reviews:[["Best fade I’ve had in Kilimani.","BRIAN K."],["Loved the facial. I’ll be back.","KEVIN A."]],
+ blog:[["2 DEC 2026","Fade or taper: which suits you?","A quick guide to picking the cut that fits your face and your week."],["18 NOV 2026","Beard care for beginners","Wash, oil, trim: the three habits that keep a beard looking sharp."],["3 NOV 2026","Your wedding grooming plan","A week-by-week plan for grooms and groomsmen."]]
+};
+// ================================
+const $=i=>document.getElementById(i);
+const wa=m=>`https://wa.me/${S.phone}?text=${encodeURIComponent("Hi "+S.name+", "+m)}`;
+document.title=S.name+" · "+S.area;
+["nm","fn"].forEach(i=>$(i).textContent=S.name);
+$("ph").textContent=S.phoneShow;$("fp").textContent=S.phoneShow;$("fe").textContent=S.email;
+$("ad").textContent=S.address;$("loc").textContent=S.area;
+$("fh").innerHTML=S.hours.map(h=>h[0]+": "+h[1]).join("<br>");
+$("ft").textContent="Sharp cuts and clean shaves. One shop, one standard.";
+$("cp").textContent="© 2026 "+S.name+", Nairobi, Kenya.";
+$("sub").textContent=S.sub;$("ab1").textContent=S.about1;$("ab2").textContent=S.about2;$("sv").textContent=S.servicesIntro;$("ms").textContent=S.mission;
+$("h1").innerHTML=S.headline.split(" ").map((w,i)=>`<span style="animation-delay:${.5+i*.1}s">${w}</span>`).join(" ");
+const book=wa("I’d like to book an appointment.");
+["stb","nb","hb","mb","nl1","pb"].forEach(i=>$(i).href=book);
+$("nl2").href=wa("I have a question.");$("wa").href=wa("I have a question.");$("fw").href=wa("I have a question.");
+$("hrs").innerHTML=S.hours.map(h=>`<div><b>${h[0]}</b><span class="mut">${h[1]}</span></div>`).join("");
+$("sg").innerHTML=S.services.map((s,i)=>`<div class="sc rev"><div class="ph" data-l="Add photo"></div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p><button data-i="${i}">SEE MENU</button></div></div>`).join("");
+
+$("gg").innerHTML=Array.from({length:8},()=>`<div class="ph" data-l="Photo"></div>`).join("");
+$("rg").innerHTML=S.reviews.map(r=>`<div class="rv rev"><q>${r[0]}</q><b>${r[1]}</b><small>Google review</small></div>`).join("");
+$("bgd").innerHTML=S.blog.map(b=>`<div class="bc rev"><div class="ph" data-l="Add photo"></div><div class="t"><small>${b[0]}</small><h3>${b[1]}</h3><p>${b[2]}</p></div></div>`).join("");
+// menu modal
+const md=$("md");
+$("sg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=S.services[+b.dataset.i];$("mt").textContent=s[0];$("mr").innerHTML=s[2].map(r=>`<div class="row"><span>${r[0]}</span><b>KSh ${r[1].toLocaleString()}</b></div>`).join("");$("mw").href=wa("I’d like to book: "+s[0]+".");md.classList.add("open")};
+$("mc").onclick=()=>md.classList.remove("open");md.onclick=e=>{if(e.target===md)md.classList.remove("open")};
+addEventListener("keydown",e=>e.key==="Escape"&&md.classList.remove("open"));
+// hero slides
+const sls=["radial-gradient(90% 80% at 80% 20%,#5a0f22,transparent),linear-gradient(135deg,#1d2750,#0a0d18)","radial-gradient(90% 80% at 20% 80%,#14346b,transparent),linear-gradient(135deg,#3a0d1b,#0a0d18)","radial-gradient(90% 80% at 70% 70%,#6b1230,transparent),linear-gradient(135deg,#122044,#0a0d18)"];
+const hero=$("hero");let cur=0,tm;
+sls.forEach((g,i)=>{const d=document.createElement("div");d.className="slide"+(i?"":" on");d.style.setProperty("--sl",g);hero.prepend(d)});
+const sd=[...hero.querySelectorAll(".slide")].reverse();
+$("pg").innerHTML=sls.map((_,i)=>`<button class="${i?"":"on"}">${i+1}</button>`).join("");
+const pb=[...document.querySelectorAll("#pg button")];
+const go=i=>{cur=i;sd.forEach((s,k)=>s.classList.toggle("on",k===i));pb.forEach((b,k)=>b.classList.toggle("on",k===i))};
+pb.forEach((b,i)=>b.onclick=()=>{go(i);clearInterval(tm)});tm=setInterval(()=>go((cur+1)%sd.length),5000);
+// nav, reveal, theme, loader
+$("bg").onclick=()=>$("nv").classList.toggle("open");$("nv").onclick=e=>e.target.tagName==="A"&&$("nv").classList.remove("open");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rev").forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+"ms";io.observe(el)});
+$("th").onclick=()=>{const d=document.documentElement,lt=d.dataset.theme?d.dataset.theme==="light":matchMedia("(prefers-color-scheme:light)").matches;d.dataset.theme=lt?"dark":"light"};
+setTimeout(()=>$("ld").classList.add("go"),1100);
+</script>
+</body>
+</html>
